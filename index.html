@@ -461,27 +461,15 @@
   </div>
 
   <!-- Application Logic -->
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import {
-      getFirestore, collection, doc, setDoc, deleteDoc, writeBatch, onSnapshot, query, orderBy,
-    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-
+  <script>
     // ==========================================
-    // FIREBASE CONFIG -- วางค่าจาก Firebase Console ที่นี่
-    // Project settings > Your apps > Web app > firebaseConfig
+    // GOOGLE SHEETS CONFIG -- วาง URL ของ Apps Script Web app ที่นี่
+    // (Deploy > Web app > ลิงก์ที่ลงท้ายด้วย /exec)
     // ถ้ายังเป็น YOUR_... ระบบจะเก็บข้อมูลใน localStorage ของเครื่องแทน
     // ==========================================
-    const FIREBASE_CONFIG = {
-      apiKey: 'YOUR_API_KEY',
-      authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-      projectId: 'YOUR_PROJECT_ID',
-      storageBucket: 'YOUR_PROJECT_ID.appspot.com',
-      messagingSenderId: 'YOUR_SENDER_ID',
-      appId: 'YOUR_APP_ID',
-    };
-    const USE_FIREBASE = !FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
-    const VOTES_COLLECTION = 'votes';
+    const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwkrgD2M3I-t8DX6u7w-u1Kx5r9AIvDmjbPOGBWXwiq8EbR71FjSlqlM7fUtmJmkFnbsw/exec';
+    const USE_SHEETS = SHEETS_URL.startsWith('https://');
+    const POLL_MS = 8000; // ดึงผลโหวตใหม่จากชีตทุก 8 วินาที
 
     (function () {
       'use strict';
@@ -646,71 +634,91 @@
       // ==========================================
       // 3. STORAGE HELPERS
       // ==========================================
-      // --- Firestore ---
-      let db = null;
-      if (USE_FIREBASE) {
-        db = getFirestore(initializeApp(FIREBASE_CONFIG));
-      }
+      // --- Google Sheets (Apps Script) ---
+      let adminPin = sessionStorage.getItem('menu_vote_admin_pin') || '';
 
       function reportStorageError(err) {
         console.error('Storage error:', err);
-        showFormFeedback('บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตหรือสิทธิ์ของ Firestore แล้วลองใหม่', 'error');
+        showFormFeedback('บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตหรือการตั้งค่า Apps Script แล้วลองใหม่', 'error');
       }
 
-      // ฟังข้อมูลโหวต; onChange ถูกเรียกทุกครั้งที่ข้อมูลเปลี่ยน (รวมที่คนอื่นโหวต)
+      async function sheetsRequest(payload) {
+        // ใช้ text/plain เพื่อเลี่ยง CORS preflight ซึ่ง Apps Script ไม่รองรับ
+        const res = await fetch(SHEETS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'request failed');
+        votes = data.votes;
+        return data;
+      }
+
+      // สำหรับ delete/reset: ถ้าเซิร์ฟเวอร์ต้องการรหัสผู้ดูแล จะถามรหัสแล้วลองใหม่
+      async function adminRequest(payload) {
+        try {
+          return await sheetsRequest({ ...payload, pin: adminPin });
+        } catch (err) {
+          if (err.message !== 'unauthorized') throw err;
+          const entered = window.prompt('ต้องใช้รหัสผู้ดูแลเพื่อดำเนินการนี้ กรุณากรอกรหัส');
+          if (entered === null) throw new Error('cancelled');
+          adminPin = entered;
+          sessionStorage.setItem('menu_vote_admin_pin', adminPin);
+          return sheetsRequest({ ...payload, pin: adminPin });
+        }
+      }
+
+      // โหลดผลโหวตทันที แล้วดึงใหม่เป็นระยะ; onChange ถูกเรียกเมื่อได้ข้อมูล
       function subscribeVotes(onChange) {
-        if (!USE_FIREBASE) {
+        if (!USE_SHEETS) {
           votes = loadLocalVotes();
           onChange();
           return;
         }
-        const q = query(collection(db, VOTES_COLLECTION), orderBy('timestamp'));
-        onSnapshot(
-          q,
-          (snap) => {
-            votes = snap.docs.map((d) => d.data());
+        const refresh = async () => {
+          try {
+            const res = await fetch(SHEETS_URL + '?t=' + Date.now());
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.error || 'load failed');
+            votes = data.votes;
             onChange();
-          },
-          (err) => {
-            console.error('Firestore listen error:', err);
-            showFormFeedback('เชื่อมต่อ Firestore ไม่ได้ ตรวจสอบ config และ rules อีกครั้ง', 'error');
+          } catch (err) {
+            console.error('Load votes error:', err);
           }
-        );
+        };
+        refresh();
+        setInterval(refresh, POLL_MS);
       }
 
       async function addVoteRecord(record) {
-        if (!USE_FIREBASE) {
+        if (!USE_SHEETS) {
           votes.push(record);
           saveLocalVotes();
           return;
         }
-        await setDoc(doc(db, VOTES_COLLECTION, record.id), record);
+        await sheetsRequest({ action: 'add', vote: record });
       }
 
       async function deleteVoteRecord(id) {
-        if (!USE_FIREBASE) {
+        if (!USE_SHEETS) {
           votes = votes.filter((v) => v.id !== id);
           saveLocalVotes();
           return;
         }
-        await deleteDoc(doc(db, VOTES_COLLECTION, id));
+        await adminRequest({ action: 'delete', id });
       }
 
       async function clearAllVoteRecords() {
-        if (!USE_FIREBASE) {
+        if (!USE_SHEETS) {
           votes = [];
           saveLocalVotes();
           return;
         }
-        const ids = votes.map((v) => v.id);
-        for (let i = 0; i < ids.length; i += 400) {
-          const batch = writeBatch(db);
-          ids.slice(i, i + 400).forEach((id) => batch.delete(doc(db, VOTES_COLLECTION, id)));
-          await batch.commit();
-        }
+        await adminRequest({ action: 'reset' });
       }
 
-      // --- localStorage fallback (ใช้เมื่อยังไม่ตั้งค่า Firebase) ---
+      // --- localStorage fallback (ใช้เมื่อยังไม่ตั้งค่า Google Sheets) ---
       function loadLocalVotes() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
