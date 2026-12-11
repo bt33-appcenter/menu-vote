@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบโหวตเมนูหุ้นส่วนโต๊ะจีน</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Noto Sans Thai and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              500: '#dc2626',
+              600: '#b91c1c',
+              700: '#7f1d1d',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      background-color: #fdf6f0;
+      color: #291512;
+    }
+    /* Custom scrollbar for clean visual polish */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5ebe4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4b8a8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b58d76;
+    }
+    /* Smooth card selection transition */
+    .menu-option {
+      transition: all 0.16s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-red-950">
+
+  <!-- Top Navigation & Quick Jump Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-700 via-red-600 to-amber-500 text-amber-50 flex items-center justify-center text-xl shadow-sm shrink-0 border border-amber-300/60">
+          🧧
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-red-950 truncate">
+            ระบบโหวตเมนูหุ้นส่วนโต๊ะจีน
+          </h1>
+          <p class="text-xs text-stone-600 truncate">
+            คัดเลือก 6 เมนูคาวหลัก • ออเดิร์ฟ 1 อย่าง • ของหวาน 1 อย่าง (ตัดเมนูปลาออกทั้งหมด)
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <a href="#vote-section" class="px-3 py-2 rounded-xl font-medium text-red-900 hover:bg-amber-50 hover:text-red-700 transition">
+          โหวตเมนู
+        </a>
+        <a href="#summary-section" class="px-3 py-2 rounded-xl font-medium bg-gradient-to-r from-red-700 to-red-600 text-amber-50 hover:from-red-800 hover:to-red-700 shadow-sm transition">
+          สรุปผลโหวต (<span id="header-vote-count">0</span>)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-br from-red-900 via-red-800 to-amber-700 text-amber-50 border-b-4 border-amber-400/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+        <div class="lg:col-span-2 space-y-2.5">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-100 text-xs font-semibold backdrop-blur-sm">
+            <span>🏮 เมนูหุ้นส่วนโต๊ะจีนตามรูปภาพ • ตัดเมนูปลาออกทั้งหมด</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
+            ร่วมโหวตเมนูหุ้นส่วนโต๊ะจีนที่อยากทานที่สุด!
+          </h2>
+          <p class="text-sm sm:text-base text-amber-50/95 max-w-2xl leading-relaxed">
+            อัปเดตรายการเมนูจากรูปภาพทั้งหมดและ<strong>ตัดเมนูปลาออกทั้งหมดแล้ว</strong> กรุณาติ๊กเลือก <strong>เมนูคาวหลักได้สูงสุด 6 รายการ</strong>, <strong>ออเดิร์ฟ 1 รายการ</strong> และ <strong>ของหวาน 1 รายการ</strong> ระบบจะสรุปผลคะแนนแบบเรียลไทม์ด้านล่าง
+          </p>
+        </div>
+
+        <!-- Quick Live Stats Card -->
+        <div class="bg-red-950/45 backdrop-blur-md border border-amber-300/35 rounded-2xl p-4 sm:p-5 grid grid-cols-2 gap-4">
+          <div class="bg-white/10 rounded-xl p-3 border border-amber-200/15">
+            <div class="text-xs text-amber-100">จำนวนผู้โหวตแล้ว</div>
+            <div id="hero-total-voters" class="text-2xl sm:text-3xl font-extrabold mt-0.5 text-amber-300">0 คน</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 border border-amber-200/15">
+            <div class="text-xs text-amber-100">รายการเมนูที่เปิดโหวต</div>
+            <div id="hero-total-menus" class="text-2xl sm:text-3xl font-extrabold mt-0.5 text-amber-300">0 เมนู</div>
+          </div>
+          <div class="col-span-2 text-xs text-amber-100 flex items-center justify-between border-t border-amber-200/20 pt-2.5">
+            <span>บันทึกในเบราว์เซอร์ (LocalStorage)</span>
+            <span class="font-semibold text-amber-200">ตัดเมนูปลาออกแล้ว</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- VOTING FORM SECTION -->
+    <section id="vote-section" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-amber-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-red-700">Step 1 • เลือกเมนูหุ้นส่วนโต๊ะจีน</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-red-950 mt-0.5">แบบฟอร์มลงคะแนนโหวต</h2>
+        </div>
+        <button
+          type="button"
+          id="clear-selection-btn"
+          class="self-start sm:self-auto text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-red-900 hover:bg-amber-50 font-medium transition cursor-pointer"
+        >
+          ล้างตัวเลือกที่ติ๊กไว้
+        </button>
+      </div>
+
+      <form id="vote-form" class="space-y-8" novalidate>
+        <!-- Voter Name Input Card -->
+        <div class="bg-white rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-sm">
+          <label for="voter-name" class="block text-sm sm:text-base font-bold text-red-950 mb-1.5">
+            ชื่อผู้โหวต <span class="text-xs font-normal text-stone-500">(แนะนำให้กรอกชื่อหรือระบุลำดับ เช่น "คุณบี" หรือ "คนที่ 1" เพื่อให้ง่ายต่อการตรวจสอบและลบประวัติรายคน)</span>
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="voter-name"
+              name="voterName"
+              maxlength="60"
+              placeholder="เช่น คุณเอ, หุ้นส่วนคนที่ 1, โต๊ะ 2 (หากเว้นว่าง ระบบจะตั้งชื่ออัตโนมัติ)"
+              class="flex-1 px-4 py-3 rounded-xl border border-stone-300 bg-amber-50/30 focus:bg-white focus:border-red-600 focus:ring-2 focus:ring-amber-200 outline-none text-sm sm:text-base text-stone-900 transition"
+            />
+            <button
+              type="button"
+              id="fill-auto-voter-btn"
+              class="px-4 py-3 rounded-xl border border-amber-300 bg-amber-50 text-red-900 hover:bg-amber-100 text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+            >
+              เติมชื่อ "ผู้โหวตคนที่ <span id="next-voter-num">1</span>"
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. SAVORY MAIN DISHES (Max 6) -->
+        <div class="bg-white rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-100">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg bg-red-100 text-red-900 text-xs font-bold mb-1">
+                หมวดที่ 1 • เมนูคาวหลัก (ตัดเมนูปลาออกทั้งหมด)
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-red-950">
+                เมนูคาวหลัก (เลือกได้สูงสุด 6 รายการ)
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+                ติ๊กเลือกเมนูคาวที่อยากทานได้ไม่เกิน 6 อย่างต่อ 1 คน (รายการนี้ตัดเมนูปลาออกทั้งหมดแล้ว)
+              </p>
+            </div>
+
+            <!-- Live Counter Badge for Main Dishes -->
+            <div id="main-counter-badge" class="self-start sm:self-center px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center gap-2.5 shrink-0">
+              <span class="text-xs font-medium text-stone-700">เลือกแล้ว:</span>
+              <span id="main-selected-count" class="text-lg font-extrabold text-red-700">0</span>
+              <span class="text-sm font-bold text-stone-400">/</span>
+              <span class="text-sm font-bold text-red-950">6 อย่าง</span>
+            </div>
+          </div>
+
+          <!-- Sub-categories Container -->
+          <div id="main-categories-container" class="space-y-6"></div>
+        </div>
+
+        <!-- 2. APPETIZER (Max 1) -->
+        <div class="bg-white rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-100">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold mb-1">
+                หมวดที่ 2 • ออเดิร์ฟ (ตัดเมนูปลาออกทั้งหมด)
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-red-950">
+                ออเดิร์ฟ (เลือกได้สูงสุด 1 รายการ)
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+                เลือกออเดิร์ฟได้เพียง 1 อย่างต่อคน (กดซ้ำเพื่อยกเลิกการเลือกได้)
+              </p>
+            </div>
+            <div id="appetizer-counter-badge" class="self-start sm:self-center px-4 py-2 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-bold text-red-950 shrink-0">
+              เลือกแล้ว: <span id="appetizer-selected-count">0</span> / 1 อย่าง
+            </div>
+          </div>
+
+          <div id="appetizer-options-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- 3. DESSERT (Max 1) -->
+        <div class="bg-white rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-100">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold mb-1">
+                หมวดที่ 3 • ของหวาน
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-red-950">
+                ของหวาน (เลือกได้สูงสุด 1 รายการ)
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+                เลือกของหวานได้เพียง 1 อย่างต่อคน (กดซ้ำเพื่อยกเลิกการเลือกได้)
+              </p>
+            </div>
+            <div id="dessert-counter-badge" class="self-start sm:self-center px-4 py-2 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-bold text-red-950 shrink-0">
+              เลือกแล้ว: <span id="dessert-selected-count">0</span> / 1 อย่าง
+            </div>
+          </div>
+
+          <div id="dessert-options-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Form Feedback & Submit Action Bar -->
+        <div class="bg-white rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+          <!-- Selected Summary Pill Preview -->
+          <div id="current-selection-preview" class="text-xs sm:text-sm text-stone-600 bg-amber-50/50 rounded-xl p-3.5 border border-amber-200/80">
+            ยังไม่ได้เลือกเมนูใดๆ — กรุณาติ๊กเลือกเมนูด้านบนก่อนกดส่งโหวตครับ
+          </div>
+
+          <!-- Inline Validation / Status Message -->
+          <div id="form-feedback" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-1">
+            <p class="text-xs text-stone-500">
+              เมื่อกด "ส่งโหวต" คะแนนจะถูกบันทึกทันทีและเลื่อนไปอัปเดตสรุปผลด้านล่าง
+            </p>
+            <button
+              type="submit"
+              id="submit-vote-btn"
+              class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:from-red-800 hover:to-amber-700 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg active:scale-[0.99] transition cursor-pointer border border-amber-300/50"
+            >
+              ✅ ส่งโหวตเมนูหุ้นส่วนโต๊ะจีน
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- LIVE SUMMARY / LEADERBOARD SECTION -->
+    <section id="summary-section" class="space-y-8 pt-2">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-amber-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-red-700">Step 2 • ผลคะแนนแบบเรียลไทม์</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-red-950 mt-0.5">
+            สรุปรวมผลโหวตเมนูหุ้นส่วนโต๊ะจีน
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            ไฮไลต์ 6 เมนูคาวหลักคะแนนสูงสุด + ออเดิร์ฟ 1 อันดับแรก + ของหวาน 1 อันดับแรก
+          </p>
+        </div>
+
+        <!-- Action Buttons: Copy Summary & Reset Votes -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            id="copy-summary-btn"
+            class="px-4 py-2.5 rounded-xl bg-red-900 hover:bg-red-800 text-amber-50 text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-2 transition cursor-pointer border border-amber-400/40"
+          >
+            <span>📋</span>
+            <span>คัดลอกสรุปผลโหวต</span>
+          </button>
+          <button
+            type="button"
+            id="open-reset-modal-btn"
+            class="px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+          >
+            <span>🗑️</span>
+            <span>รีเซ็ตคะแนนทั้งหมด</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Copy Status Banner -->
+      <div id="copy-feedback" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 text-sm font-medium"></div>
+
+      <!-- Highlighted Winners Grid: Top 6 Main Dishes + Top 1 Appetizer + Top 1 Dessert -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Top 6 Main Dishes (7 cols on large screens) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-amber-300 p-5 sm:p-6 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-700 to-red-600 text-amber-200 flex items-center justify-center font-extrabold text-base shadow-xs">
+                6
+              </span>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-red-950">
+                  6 เมนูคาวหลักที่ได้คะแนนสูงสุด
+                </h3>
+                <p class="text-xs text-stone-500">จัดอันดับจากคะแนนโหวตมากไปน้อย (ไม่มีเมนูปลา)</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-red-900 border border-amber-300">
+              Top 6 เมนูคาว
+            </span>
+          </div>
+
+          <div id="top-6-main-list" class="space-y-3 flex-1"></div>
+        </div>
+
+        <!-- Right Column: Top 1 Appetizer + Top 1 Dessert (5 cols on large screens) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Top 1 Appetizer -->
+          <div class="bg-white rounded-2xl border-2 border-amber-300 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-amber-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-100 text-red-800 flex items-center justify-center text-lg">
+                  🥗
+                </span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-red-950">
+                    ออเดิร์ฟที่ได้คะแนนสูงสุด
+                  </h3>
+                  <p class="text-xs text-stone-500">1 อันดับแรกที่คนโหวตมากที่สุด</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-red-900 border border-amber-300">
+                อันดับ 1
+              </span>
+            </div>
+            <div id="top-1-appetizer-box"></div>
+          </div>
+
+          <!-- Top 1 Dessert -->
+          <div class="bg-white rounded-2xl border-2 border-amber-300 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-amber-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-100 text-red-800 flex items-center justify-center text-lg">
+                  🍨
+                </span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-red-950">
+                    ของหวานที่ได้คะแนนสูงสุด
+                  </h3>
+                  <p class="text-xs text-stone-500">1 อันดับแรกที่คนโหวตมากที่สุด</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-red-900 border border-amber-300">
+                อันดับ 1
+              </span>
+            </div>
+            <div id="top-1-dessert-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Score Table For All Menus -->
+      <div class="bg-white rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+<!-- ... existing code ... -->
+      <!-- Voters History List -->
+      <div class="bg-white rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-red-950">
+              ประวัติการโหวตล่าสุด (<span id="voters-list-count">0</span> คน)
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-500">
+              ตรวจสอบรายการเมนูที่แต่ละคนได้ลงคะแนนไว้ หรือลบประวัติรายคนได้ทันที
+            </p>
+          </div>
+        </div>
+
+        <div id="voters-history-container" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-red-950 text-amber-100/90 border-t-4 border-amber-400 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div>ระบบโหวตเมนูหุ้นส่วนโต๊ะจีน • อัปเดตเมนูจากรูปภาพและตัดเมนูปลาออกทั้งหมด</div>
+      <div class="text-amber-200/80">ข้อมูลคะแนนถูกจัดเก็บใน LocalStorage ของเบราว์เซอร์นี้</div>
+    </div>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/65 backdrop-blur-xs">
+<!-- ... existing code ... -->
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          id="cancel-reset-btn"
+          class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-sm font-semibold transition cursor-pointer"
+        >
+          ยกเลิก
+        </button>
+        <button
+          type="button"
+          id="confirm-reset-btn"
+          class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          ยืนยัน ลบทั้งหมด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Single Voter Delete Confirmation Modal -->
+  <div id="delete-voter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/65 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center text-xl shrink-0">
+          🗑️
+        </div>
+        <div>
+          <h4 class="text-lg font-extrabold text-red-950">ลบประวัติการโหวตรายคน?</h4>
+          <p class="text-xs text-stone-500">คะแนนของรายการนี้จะถูกหักออกจากผลรวมทันที</p>
+        </div>
+      </div>
+      <p id="delete-voter-desc" class="text-sm text-stone-600 leading-relaxed">
+        คุณต้องการลบประวัติการโหวตของผู้โหวตนี้ใช่หรือไม่?
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          id="cancel-delete-voter-btn"
+          class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 text-sm font-semibold transition cursor-pointer"
+        >
+          ยกเลิก
+        </button>
+        <button
+          type="button"
+          id="confirm-delete-voter-btn"
+          class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          ยืนยัน ลบรายชื่อนี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, writeBatch, onSnapshot, query, orderBy,
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    // ==========================================
+    // FIREBASE CONFIG -- วางค่าจาก Firebase Console ที่นี่
+    // Project settings > Your apps > Web app > firebaseConfig
+    // ถ้ายังเป็น YOUR_... ระบบจะเก็บข้อมูลใน localStorage ของเครื่องแทน
+    // ==========================================
+    const FIREBASE_CONFIG = {
+      apiKey: 'YOUR_API_KEY',
+      authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
+      projectId: 'YOUR_PROJECT_ID',
+      storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+      messagingSenderId: 'YOUR_SENDER_ID',
+      appId: 'YOUR_APP_ID',
+    };
+    const USE_FIREBASE = !FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
+    const VOTES_COLLECTION = 'votes';
+
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. MENU CATALOG DATA (BANQUET SETS, NO FISH)
+      // ==========================================
+      const MENU_DATA = {
+        main: [
+          {
+            category: 'หมวดยำ',
+            items: [
+              'ยำตะไคร้กุ้งสด',
+              'ยำถั่วพูกุ้งสด',
+              'ยำเส้นแก้วทะเล',
+              'ยำเส้นแก้วรวมมิตร',
+              'ยำหมูยอ',
+              'ยำสามกรอบ',
+            ],
+          },
+          {
+            category: 'หมวดทอด / ผัด',
+            items: [
+              'ผัดฉ่าทะเลรวม',
+              'ไก่ผัดเม็ดมะม่วง',
+              'กระเพาะหมูผัดเกียมไฉ่',
+              'ผัดหมี่ฮ่องกงเห็ดหอม',
+              'ผัดหมี่ฮ่องกง',
+              'ข้าวผัดสามสี',
+              'ข้าวผัดหมูหยอง',
+              'ข้าวผัดทะเล',
+              'ข้าวผัดปู',
+              'ข้าวผัดห่อไข่',
+              'ข้าวผัดกุนเชียง',
+              'ผัดฉ่าทะเลกระทะร้อน',
+              'ปีกไก่ทอดน้ำปลา',
+              'ข้าวผัดสับปะรด',
+              'ข้าวผัดรวมมิตร',
+              'ไก่ผัดเม็ดมะม่วงหิมะพาน',
+              'ไก่ทอดราดซอสมะขาม',
+              'ผัดหมี่ฮ่องเต้',
+            ],
+          },
+          {
+            category: 'หมวดตุ๋น / ต้ม',
+            items: [
+              'เต้าหู้ทรงเครื่อง',
+              'แกงส้มชะอมกุ้ง',
+              'เป็ดพะโล้',
+              'เป็ดพะโล้ยอดผัก',
+              'ต้มยำรวมมิตรทะเล',
+              'แกงส้มผักรวมกุ้ง',
+              'ขาหมูตุ๋น',
+              'ต้มเล้งแซ่บ',
+              'ต้มซุปมันฝรั่งซี่โครงหมู',
+              'ต้มซุปเยื่อไผ่',
+              'ต้มซุปน่องไก่',
+              'ขาหมูน้ำแดง',
+              'ต้มยำทะเลเดือด',
+              'ขาหมู',
+              'ต้มยำทะเลน้ำข้น',
+              'ต้มแซ่บกระดูกหมูอ่อน',
+              'เป็ดพะโล้ตุ๋น',
+              'ต้มยำไก่บ้าน',
+              'แกงส้มแป๊ะซะ',
+            ],
+          },
+          {
+            category: 'หมวดนึ่ง / อบ / สับ / อื่นๆ',
+            items: [
+              'แหนมสด+เครื่องเคียง',
+              'ไก่อบทรงเครื่อง',
+              'หมูมะนาว',
+              'ไก่อบยอดผัก',
+              'ไก่อบสมุนไพร',
+              'ลาบหมูทอด',
+              'ไก่สับน้ำจิ้มสามรส',
+              'กุ้งอบวุ้นเส้น',
+              'ไก่สับน้ำจิ้มซีฟู้ด',
+            ],
+          },
+        ],
+        appetizer: [
+          'ข้าวเกรียบปลา',
+          'สลัดผักกุ้งทอด',
+          'ข้าวเกรียบ&ถั่วอบเนย',
+          'ออเดิร์ฟรวม',
+          'ออเดิร์ฟรวม 5 อย่าง',
+          'ออเดิร์ฟร้อนทะเล',
+          'ออเดิร์ฟทะเลรวม',
+          'สลัดผักกุ้งกรอบ',
+          'ข้าวเกรียบกุ้งทอดกรอบ',
+          'ข้าวเกรียบทอด',
+        ],
+        dessert: [
+          'ครองแครงกะทิสด',
+          'เงาะกระป๋อง',
+          'ลอดช่องน้ำกะทิแตงไทย',
+          'ผลไม้ตามฤดูกาล',
+          'แป๊ะก๊วยมะพร้าวอ่อน',
+          'ทับทิมกรอบกะทิสด',
+          'บัวลอยไข่หวานเผือก',
+          'ทับทิมกรอบ',
+          'เต้าส่วน',
+          'ขนมถ้วยกะทิสด',
+          'ผลไม้รวม',
+          'สาคูกะทิสด',
+          'ขนมชั้นสามสี',
+          'รวมมิตรเย็น',
+        ],
+      };
+
+      const STORAGE_KEY = 'banquet_food_vote_records_v2_no_fish';
+      const MAX_MAIN = 6;
+      const MAX_APPETIZER = 1;
+      const MAX_DESSERT = 1;
+
+      // Flatten menu items with unique IDs and metadata for easy lookup & sorting
+      const ALL_MENUS = [];
+      MENU_DATA.main.forEach((group, groupIdx) => {
+        group.items.forEach((name, itemIdx) => {
+          ALL_MENUS.push({
+            id: `main-${groupIdx}-${itemIdx}`,
+            name,
+            type: 'main',
+            typeLabel: 'เมนูคาวหลัก',
+            category: group.category,
+          });
+        });
+      });
+      MENU_DATA.appetizer.forEach((name, idx) => {
+        ALL_MENUS.push({
+          id: `app-${idx}`,
+          name,
+          type: 'appetizer',
+          typeLabel: 'ออเดิร์ฟ',
+          category: 'ออเดิร์ฟ',
+        });
+      });
+      MENU_DATA.dessert.forEach((name, idx) => {
+        ALL_MENUS.push({
+          id: `des-${idx}`,
+          name,
+          type: 'dessert',
+          typeLabel: 'ของหวาน',
+          category: 'ของหวาน',
+        });
+      });
+
+      const MENU_BY_ID = new Map(ALL_MENUS.map((m) => [m.id, m]));
+
+      // ==========================================
+      // 2. APPLICATION STATE
+      // ==========================================
+      let votes = [];
+      let selectedMain = new Set();
+      let selectedAppetizer = new Set();
+      let selectedDessert = new Set();
+      let activeTableFilter = 'all';
+      let pendingDeleteVoteId = null;
+
+      // ==========================================
+      // 3. STORAGE HELPERS
+      // ==========================================
+      // --- Firestore ---
+      let db = null;
+      if (USE_FIREBASE) {
+        db = getFirestore(initializeApp(FIREBASE_CONFIG));
+      }
+
+      function reportStorageError(err) {
+        console.error('Storage error:', err);
+        showFormFeedback('บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตหรือสิทธิ์ของ Firestore แล้วลองใหม่', 'error');
+      }
+
+      // ฟังข้อมูลโหวต; onChange ถูกเรียกทุกครั้งที่ข้อมูลเปลี่ยน (รวมที่คนอื่นโหวต)
+      function subscribeVotes(onChange) {
+        if (!USE_FIREBASE) {
+          votes = loadLocalVotes();
+          onChange();
+          return;
+        }
+        const q = query(collection(db, VOTES_COLLECTION), orderBy('timestamp'));
+        onSnapshot(
+          q,
+          (snap) => {
+            votes = snap.docs.map((d) => d.data());
+            onChange();
+          },
+          (err) => {
+            console.error('Firestore listen error:', err);
+            showFormFeedback('เชื่อมต่อ Firestore ไม่ได้ ตรวจสอบ config และ rules อีกครั้ง', 'error');
+          }
+        );
+      }
+
+      async function addVoteRecord(record) {
+        if (!USE_FIREBASE) {
+          votes.push(record);
+          saveLocalVotes();
+          return;
+        }
+        await setDoc(doc(db, VOTES_COLLECTION, record.id), record);
+      }
+
+      async function deleteVoteRecord(id) {
+        if (!USE_FIREBASE) {
+          votes = votes.filter((v) => v.id !== id);
+          saveLocalVotes();
+          return;
+        }
+        await deleteDoc(doc(db, VOTES_COLLECTION, id));
+      }
+
+      async function clearAllVoteRecords() {
+        if (!USE_FIREBASE) {
+          votes = [];
+          saveLocalVotes();
+          return;
+        }
+        const ids = votes.map((v) => v.id);
+        for (let i = 0; i < ids.length; i += 400) {
+          const batch = writeBatch(db);
+          ids.slice(i, i + 400).forEach((id) => batch.delete(doc(db, VOTES_COLLECTION, id)));
+          await batch.commit();
+        }
+      }
+
+      // --- localStorage fallback (ใช้เมื่อยังไม่ตั้งค่า Firebase) ---
+      function loadLocalVotes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((entry) => entry && typeof entry === 'object');
+        } catch (err) {
+          console.error('Error reading votes from localStorage:', err);
+          return [];
+        }
+      }
+
+      function saveLocalVotes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(votes));
+        } catch (err) {
+          console.error('Error saving votes to localStorage:', err);
+          showFormFeedback('ไม่สามารถบันทึกข้อมูลลงเบราว์เซอร์ได้ อาจเกิดจากพื้นที่จัดเก็บเต็ม', 'error');
+        }
+      }
+
+      // ==========================================
+      // 4. DOM REFERENCES
+      // ==========================================
+      const dom = {
+        mainContainer: document.getElementById('main-categories-container'),
+        appetizerContainer: document.getElementById('appetizer-options-container'),
+        dessertContainer: document.getElementById('dessert-options-container'),
+        voterNameInput: document.getElementById('voter-name'),
+        nextVoterNum: document.getElementById('next-voter-num'),
+        fillAutoVoterBtn: document.getElementById('fill-auto-voter-btn'),
+        clearSelectionBtn: document.getElementById('clear-selection-btn'),
+        voteForm: document.getElementById('vote-form'),
+        mainSelectedCount: document.getElementById('main-selected-count'),
+        appetizerSelectedCount: document.getElementById('appetizer-selected-count'),
+        dessertSelectedCount: document.getElementById('dessert-selected-count'),
+        mainCounterBadge: document.getElementById('main-counter-badge'),
+        currentSelectionPreview: document.getElementById('current-selection-preview'),
+        formFeedback: document.getElementById('form-feedback'),
+        headerVoteCount: document.getElementById('header-vote-count'),
+        heroTotalVoters: document.getElementById('hero-total-voters'),
+        heroTotalMenus: document.getElementById('hero-total-menus'),
+        top6MainList: document.getElementById('top-6-main-list'),
+        top1AppetizerBox: document.getElementById('top-1-appetizer-box'),
+        top1DessertBox: document.getElementById('top-1-dessert-box'),
+        allScoresTbody: document.getElementById('all-scores-tbody'),
+        votersListCount: document.getElementById('voters-list-count'),
+        votersHistoryContainer: document.getElementById('voters-history-container'),
+        copySummaryBtn: document.getElementById('copy-summary-btn'),
+        copyFeedback: document.getElementById('copy-feedback'),
+        openResetModalBtn: document.getElementById('open-reset-modal-btn'),
+        resetModal: document.getElementById('reset-modal'),
+        cancelResetBtn: document.getElementById('cancel-reset-btn'),
+        confirmResetBtn: document.getElementById('confirm-reset-btn'),
+        deleteVoterModal: document.getElementById('delete-voter-modal'),
+        deleteVoterDesc: document.getElementById('delete-voter-desc'),
+        cancelDeleteVoterBtn: document.getElementById('cancel-delete-voter-btn'),
+        confirmDeleteVoterBtn: document.getElementById('confirm-delete-voter-btn'),
+      };
+
+      // ==========================================
+      // 5. RENDER MENU CHECKBOX CARDS
+      // ==========================================
+      function createMenuOptionCard(menuItem, accentColor) {
+        const label = document.createElement('label');
+        label.className =
+          'menu-option relative flex items-center gap-3 p-3 rounded-xl border border-stone-200 bg-amber-50/25 hover:bg-white hover:border-amber-300 cursor-pointer select-none';
+        label.dataset.menuId = menuItem.id;
+        label.dataset.menuType = menuItem.type;
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = menuItem.id;
+        checkbox.className = 'sr-only';
+
+        const customBox = document.createElement('span');
+        customBox.className =
+          'custom-check w-5 h-5 rounded-md border-2 border-stone-300 bg-white flex items-center justify-center text-white text-xs font-bold shrink-0 transition';
+        customBox.innerHTML = '✓';
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'text-xs sm:text-sm font-medium text-stone-800 leading-snug';
+        textSpan.textContent = menuItem.name;
+
+        label.appendChild(checkbox);
+        label.appendChild(customBox);
+        label.appendChild(textSpan);
+
+        checkbox.addEventListener('change', (e) => {
+          handleToggleMenu(menuItem, checkbox.checked, label, customBox, accentColor, e);
+        });
+
+        return label;
+      }
+
+      function renderMenuOptions() {
+        dom.heroTotalMenus.textContent = `${ALL_MENUS.length} เมนู`;
+
+        // Render Main Dish sub-categories
+        dom.mainContainer.innerHTML = '';
+        MENU_DATA.main.forEach((group, gIdx) => {
+          const section = document.createElement('div');
+          section.className = 'space-y-2.5';
+
+          const heading = document.createElement('div');
+          heading.className = 'flex items-center justify-between';
+          heading.innerHTML = `
+            <h4 class="text-sm sm:text-base font-bold text-red-950 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-600"></span>
+              ${escapeHtml(group.category)}
+            </h4>
+            <span class="text-xs text-stone-500">${group.items.length} เมนู</span>
+          `;
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5';
+
+          group.items.forEach((name, iIdx) => {
+            const id = `main-${gIdx}-${iIdx}`;
+            const item = MENU_BY_ID.get(id);
+            grid.appendChild(createMenuOptionCard(item, 'crimson'));
+          });
+
+          section.appendChild(heading);
+          section.appendChild(grid);
+          dom.mainContainer.appendChild(section);
+        });
+
+        // Render Appetizers
+        dom.appetizerContainer.innerHTML = '';
+        MENU_DATA.appetizer.forEach((name, idx) => {
+          const item = MENU_BY_ID.get(`app-${idx}`);
+          dom.appetizerContainer.appendChild(createMenuOptionCard(item, 'gold'));
+        });
+
+        // Render Desserts
+        dom.dessertContainer.innerHTML = '';
+        MENU_DATA.dessert.forEach((name, idx) => {
+          const item = MENU_BY_ID.get(`des-${idx}`);
+          dom.dessertContainer.appendChild(createMenuOptionCard(item, 'amber'));
+        });
+      }
+
+      function handleToggleMenu(menuItem, isChecked, labelEl, checkBoxEl, accent, event) {
+        hideFormFeedback();
+
+        if (menuItem.type === 'main') {
+          if (isChecked) {
+            if (selectedMain.size >= MAX_MAIN) {
+              event.target.checked = false;
+              showFormFeedback(
+                `เลือกเมนูคาวหลักได้สูงสุด ${MAX_MAIN} รายการเท่านั้นครับ (หากต้องการเปลี่ยน ให้ติ๊กเอาเมนูที่เลือกไว้ออกก่อน)`,
+                'warning'
+              );
+              pulseCounter(dom.mainCounterBadge);
+              return;
+            }
+            selectedMain.add(menuItem.id);
+          } else {
+            selectedMain.delete(menuItem.id);
+          }
+          syncCardVisualState(labelEl, checkBoxEl, selectedMain.has(menuItem.id), accent);
+        } else if (menuItem.type === 'appetizer') {
+          if (isChecked) {
+            if (selectedAppetizer.size >= MAX_APPETIZER) {
+              const prevId = selectedAppetizer.values().next().value;
+              selectedAppetizer.clear();
+              uncheckMenuById(prevId);
+            }
+            selectedAppetizer.add(menuItem.id);
+          } else {
+            selectedAppetizer.delete(menuItem.id);
+          }
+          syncCardVisualState(labelEl, checkBoxEl, selectedAppetizer.has(menuItem.id), accent);
+        } else if (menuItem.type === 'dessert') {
+          if (isChecked) {
+            if (selectedDessert.size >= MAX_DESSERT) {
+              const prevId = selectedDessert.values().next().value;
+              selectedDessert.clear();
+              uncheckMenuById(prevId);
+            }
+            selectedDessert.add(menuItem.id);
+          } else {
+            selectedDessert.delete(menuItem.id);
+          }
+          syncCardVisualState(labelEl, checkBoxEl, selectedDessert.has(menuItem.id), accent);
+        }
+
+        updateSelectionUI();
+      }
+
+      function syncCardVisualState(labelEl, checkBoxEl, active, accent) {
+        const styles = {
+          crimson: {
+            cardActive: ['border-red-600', 'bg-red-50/90', 'ring-1', 'ring-red-500'],
+            boxActive: ['border-red-700', 'bg-red-700'],
+          },
+          gold: {
+            cardActive: ['border-amber-500', 'bg-amber-50/95', 'ring-1', 'ring-amber-400'],
+            boxActive: ['border-red-700', 'bg-red-700'],
+          },
+          amber: {
+            cardActive: ['border-amber-500', 'bg-amber-50/95', 'ring-1', 'ring-amber-400'],
+            boxActive: ['border-red-700', 'bg-red-700'],
+          },
+        }[accent] || {
+          cardActive: ['border-red-600', 'bg-red-50/90', 'ring-1', 'ring-red-500'],
+          boxActive: ['border-red-700', 'bg-red-700'],
+        };
+
+        const allActiveClasses = [
+          'border-red-600', 'bg-red-50/90', 'ring-1', 'ring-red-500',
+          'border-amber-500', 'bg-amber-50/95', 'ring-amber-400',
+          'border-orange-500', 'bg-orange-50/90', 'ring-orange-400',
+          'border-emerald-500', 'bg-emerald-50/90', 'ring-emerald-400',
+          'border-pink-500', 'bg-pink-50/90', 'ring-pink-400',
+        ];
+        const allBoxActiveClasses = [
+          'border-red-700', 'bg-red-700',
+          'border-orange-600', 'bg-orange-600',
+          'border-emerald-600', 'bg-emerald-600',
+          'border-pink-600', 'bg-pink-600',
+        ];
+
+        labelEl.classList.remove(...allActiveClasses);
+        checkBoxEl.classList.remove(...allBoxActiveClasses);
+
+        if (active) {
+          labelEl.classList.add(...styles.cardActive);
+          checkBoxEl.classList.add(...styles.boxActive);
+          checkBoxEl.style.color = '#fef3c7';
+        } else {
+          checkBoxEl.style.color = 'transparent';
+        }
+      }
+
+      function uncheckMenuById(menuId) {
+        if (!menuId) return;
+        const label = document.querySelector(`.menu-option[data-menu-id="${menuId}"]`);
+        if (!label) return;
+        const input = label.querySelector('input[type="checkbox"]');
+        const box = label.querySelector('.custom-check');
+        if (input) input.checked = false;
+        syncCardVisualState(label, box, false, 'crimson');
+      }
+
+      function clearAllSelections() {
+        selectedMain.clear();
+        selectedAppetizer.clear();
+        selectedDessert.clear();
+
+        document.querySelectorAll('.menu-option').forEach((label) => {
+          const input = label.querySelector('input[type="checkbox"]');
+          const box = label.querySelector('.custom-check');
+          if (input) input.checked = false;
+          syncCardVisualState(label, box, false, 'crimson');
+        });
+
+        updateSelectionUI();
+        hideFormFeedback();
+      }
+
+      function updateSelectionUI() {
+        const mainCount = selectedMain.size;
+        const appCount = selectedAppetizer.size;
+        const desCount = selectedDessert.size;
+
+        dom.mainSelectedCount.textContent = mainCount;
+        dom.appetizerSelectedCount.textContent = appCount;
+        dom.dessertSelectedCount.textContent = desCount;
+
+        if (mainCount >= MAX_MAIN) {
+          dom.mainCounterBadge.className =
+            'self-start sm:self-center px-4 py-2.5 rounded-2xl bg-red-700 text-amber-50 border border-red-800 flex items-center gap-2.5 shrink-0 shadow-sm';
+          dom.mainCounterBadge.querySelector('span:first-child').className = 'text-xs font-medium text-amber-100';
+          dom.mainSelectedCount.className = 'text-lg font-extrabold text-amber-300';
+          dom.mainCounterBadge.querySelectorAll('span')[2].className = 'text-sm font-bold text-amber-200';
+          dom.mainCounterBadge.querySelectorAll('span')[3].className = 'text-sm font-bold text-white';
+        } else {
+          dom.mainCounterBadge.className =
+            'self-start sm:self-center px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center gap-2.5 shrink-0';
+          dom.mainCounterBadge.querySelector('span:first-child').className = 'text-xs font-medium text-stone-700';
+          dom.mainSelectedCount.className = 'text-lg font-extrabold text-red-700';
+          dom.mainCounterBadge.querySelectorAll('span')[2].className = 'text-sm font-bold text-stone-400';
+          dom.mainCounterBadge.querySelectorAll('span')[3].className = 'text-sm font-bold text-red-950';
+        }
+
+        const totalChosen = mainCount + appCount + desCount;
+        if (totalChosen === 0) {
+          dom.currentSelectionPreview.innerHTML =
+            'ยังไม่ได้เลือกเมนูใดๆ — กรุณาติ๊กเลือกเมนูด้านบนก่อนกดส่งโหวตครับ';
+          return;
+        }
+
+        const mainNames = Array.from(selectedMain).map((id) => MENU_BY_ID.get(id)?.name).filter(Boolean);
+        const appNames = Array.from(selectedAppetizer).map((id) => MENU_BY_ID.get(id)?.name).filter(Boolean);
+        const desNames = Array.from(selectedDessert).map((id) => MENU_BY_ID.get(id)?.name).filter(Boolean);
+
+        dom.currentSelectionPreview.innerHTML = `
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div><strong class="text-red-800">เมนูคาวหลัก (${mainCount}/${MAX_MAIN}):</strong> ${
+              mainNames.length ? escapeHtml(mainNames.join(', ')) : '<span class="text-stone-400">ไม่ได้เลือก</span>'
+            }</div>
+            <div><strong class="text-amber-900">ออเดิร์ฟ (${appCount}/${MAX_APPETIZER}):</strong> ${
+              appNames.length ? escapeHtml(appNames.join(', ')) : '<span class="text-stone-400">ไม่ได้เลือก</span>'
+            }</div>
+            <div><strong class="text-amber-800">ของหวาน (${desCount}/${MAX_DESSERT}):</strong> ${
+              desNames.length ? escapeHtml(desNames.join(', ')) : '<span class="text-stone-400">ไม่ได้เลือก</span>'
+            }</div>
+          </div>
+        `;
+      }
+
+      function pulseCounter(el) {
+        el.classList.add('scale-105');
+        setTimeout(() => el.classList.remove('scale-105'), 220);
+      }
+
+      function showFormFeedback(message, type) {
+        dom.formFeedback.classList.remove(
+          'hidden',
+          'bg-red-50', 'border', 'border-red-200', 'text-red-800',
+          'bg-amber-50', 'border-amber-300', 'text-amber-950',
+          'bg-emerald-50', 'border-emerald-200', 'text-emerald-800'
+        );
+        if (type === 'error') {
+          dom.formFeedback.classList.add('bg-red-50', 'border', 'border-red-200', 'text-red-800');
+        } else if (type === 'warning') {
+          dom.formFeedback.classList.add('bg-amber-50', 'border', 'border-amber-300', 'text-amber-950');
+        } else {
+          dom.formFeedback.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-800');
+        }
+        dom.formFeedback.textContent = message;
+      }
+
+      function hideFormFeedback() {
+        dom.formFeedback.classList.add('hidden');
+        dom.formFeedback.textContent = '';
+      }
+
+      // ==========================================
+      // 6. VOTE SUBMISSION & VALIDATION
+      // ==========================================
+      async function handleFormSubmit(event) {
+        event.preventDefault();
+
+        if (selectedMain.size > MAX_MAIN) {
+          showFormFeedback(`เลือกเมนูคาวหลักเกินกำหนด (สูงสุด ${MAX_MAIN} รายการ)`, 'error');
+          return;
+        }
+        if (selectedAppetizer.size > MAX_APPETIZER) {
+          showFormFeedback(`เลือกออเดิร์ฟเกินกำหนด (สูงสุด ${MAX_APPETIZER} รายการ)`, 'error');
+          return;
+        }
+        if (selectedDessert.size > MAX_DESSERT) {
+          showFormFeedback(`เลือกของหวานเกินกำหนด (สูงสุด ${MAX_DESSERT} รายการ)`, 'error');
+          return;
+        }
+
+        const totalSelected = selectedMain.size + selectedAppetizer.size + selectedDessert.size;
+        if (totalSelected === 0) {
+          showFormFeedback('กรุณาติ๊กเลือกเมนูอาหารอย่างน้อย 1 รายการก่อนกดส่งโหวตครับ', 'error');
+          return;
+        }
+
+        const rawName = dom.voterNameInput.value.trim();
+        const voterName = rawName || `ผู้โหวตคนที่ ${votes.length + 1}`;
+
+        const record = {
+          id: `vote-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          voterName,
+          timestamp: new Date().toISOString(),
+          mainIds: Array.from(selectedMain),
+          appetizerIds: Array.from(selectedAppetizer),
+          dessertIds: Array.from(selectedDessert),
+        };
+
+        try {
+          await addVoteRecord(record);
+        } catch (err) {
+          reportStorageError(err);
+          return;
+        }
+
+        dom.voterNameInput.value = '';
+        clearAllSelections();
+        renderSummary();
+
+        showFormFeedback(`บันทึกคะแนนโหวตของ "${voterName}" เรียบร้อยแล้ว! ระบบอัปเดตสรุปผลด้านล่างแล้วครับ`, 'success');
+
+        const summaryEl = document.getElementById('summary-section');
+        if (summaryEl) {
+          setTimeout(() => {
+            summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 180);
+        }
+      }
+
+      // ==========================================
+      // 7. SCORE CALCULATION & SUMMARY RENDERING
+      // ==========================================
+      function computeScores() {
+        const counts = new Map();
+        ALL_MENUS.forEach((m) => counts.set(m.id, 0));
+
+        votes.forEach((entry) => {
+          const allIds = [
+            ...(Array.isArray(entry.mainIds) ? entry.mainIds : []),
+            ...(Array.isArray(entry.appetizerIds) ? entry.appetizerIds : []),
+            ...(Array.isArray(entry.dessertIds) ? entry.dessertIds : []),
+          ];
+          allIds.forEach((id) => {
+            if (counts.has(id)) {
+              counts.set(id, counts.get(id) + 1);
+            }
+          });
+        });
+
+        const originalOrder = new Map(ALL_MENUS.map((m, idx) => [m.id, idx]));
+
+        const scored = ALL_MENUS.map((menu) => ({
+          ...menu,
+          score: counts.get(menu.id) || 0,
+          orderIndex: originalOrder.get(menu.id),
+        }));
+
+        const sortByScoreDesc = (a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.orderIndex - b.orderIndex;
+        };
+
+        const rankedMain = scored.filter((m) => m.type === 'main').sort(sortByScoreDesc);
+        const rankedAppetizer = scored.filter((m) => m.type === 'appetizer').sort(sortByScoreDesc);
+        const rankedDessert = scored.filter((m) => m.type === 'dessert').sort(sortByScoreDesc);
+        const rankedAll = [...scored].sort(sortByScoreDesc);
+
+        return {
+          totalVoters: votes.length,
+          rankedMain,
+          top6Main: rankedMain.slice(0, 6),
+          top1Appetizer: rankedAppetizer[0] || null,
+          top1Dessert: rankedDessert[0] || null,
+          rankedAll,
+        };
+      }
+
+      function renderSummary() {
+        const {
+          totalVoters,
+          top6Main,
+          top1Appetizer,
+          top1Dessert,
+          rankedAll,
+        } = computeScores();
+
+        dom.headerVoteCount.textContent = totalVoters;
+        dom.heroTotalVoters.textContent = `${totalVoters} คน`;
+        dom.nextVoterNum.textContent = totalVoters + 1;
+        dom.votersListCount.textContent = totalVoters;
+
+        // 1. Render Top 6 Main Dishes
+        dom.top6MainList.innerHTML = '';
+        top6Main.forEach((item, index) => {
+          const rank = index + 1;
+          const pct = totalVoters > 0 ? Math.min(100, Math.round((item.score / totalVoters) * 100)) : 0;
+          const isTop1 = rank === 1 && item.score > 0;
+
+          const row = document.createElement('div');
+          row.className = `p-3.5 rounded-xl border ${
+            isTop1
+              ? 'bg-gradient-to-r from-amber-50 to-red-50/60 border-amber-400'
+              : 'bg-amber-50/35 border-amber-200/70'
+          }`;
+
+          const medalOrNum =
+            rank === 1 && item.score > 0
+              ? '🥇'
+              : rank === 2 && item.score > 0
+              ? '🥈'
+              : rank === 3 && item.score > 0
+              ? '🥉'
+              : `${rank}`;
+
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-3 mb-1.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg ${
+                  rank <= 3 && item.score > 0
+                    ? 'bg-amber-200/80 text-red-950 font-extrabold text-sm'
+                    : 'bg-white border border-amber-200 text-red-950 font-bold text-xs'
+                } flex items-center justify-center shrink-0">
+                  ${medalOrNum}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-red-950 truncate">${escapeHtml(item.name)}</div>
+                  <div class="text-[11px] text-stone-500">${escapeHtml(item.category)}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-sm sm:text-base font-extrabold text-red-700">${item.score}</span>
+                <span class="text-xs text-stone-500"> คะแนน</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-stone-200/80 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-red-700 via-red-600 to-amber-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          `;
+          dom.top6MainList.appendChild(row);
+        });
+
+        // 2. Render Top 1 Appetizer
+        renderSingleLeaderBox(dom.top1AppetizerBox, top1Appetizer, totalVoters, 'gold', 'ออเดิร์ฟ');
+
+        // 3. Render Top 1 Dessert
+        renderSingleLeaderBox(dom.top1DessertBox, top1Dessert, totalVoters, 'amber', 'ของหวาน');
+
+        // 4. Render Full Score Table
+        renderAllScoresTable(rankedAll, totalVoters);
+
+        // 5. Render Voters List
+        renderVotersHistory();
+      }
+
+      function renderSingleLeaderBox(container, item, totalVoters, accent, labelText) {
+        if (!item) {
+          container.innerHTML = `<p class="text-sm text-stone-500">ไม่มีข้อมูล${escapeHtml(labelText)}</p>`;
+          return;
+        }
+        const pct = totalVoters > 0 ? Math.min(100, Math.round((item.score / totalVoters) * 100)) : 0;
+        const badgeClass = 'bg-amber-50/80 border-amber-300 text-red-950';
+        const barClass =
+          accent === 'gold'
+            ? 'bg-gradient-to-r from-red-700 to-amber-500'
+            : 'bg-gradient-to-r from-red-800 to-amber-400';
+        const scoreTextClass = 'text-red-700';
+
+        container.innerHTML = `
+          <div class="p-4 rounded-xl border ${badgeClass} space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-red-800/80">👑 ${escapeHtml(labelText)}อันดับ 1</div>
+                <div class="text-base sm:text-lg font-extrabold mt-0.5 text-red-950">${escapeHtml(item.name)}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xl font-extrabold ${scoreTextClass}">${item.score}</div>
+                <div class="text-[11px] text-stone-600">คะแนน (${pct}%)</div>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white overflow-hidden border border-amber-200/60">
+              <div class="h-full rounded-full ${barClass} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            ${
+              totalVoters === 0
+                ? '<p class="text-xs text-stone-500">ยังไม่มีการโหวต — แสดงลำดับเริ่มต้นของหมวดนี้</p>'
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      function renderAllScoresTable(rankedAll, totalVoters) {
+        const filtered =
+          activeTableFilter === 'all'
+            ? rankedAll
+            : rankedAll.filter((item) => item.type === activeTableFilter);
+
+        dom.allScoresTbody.innerHTML = '';
+
+        filtered.forEach((item, idx) => {
+          const pct = totalVoters > 0 ? Math.min(100, Math.round((item.score / totalVoters) * 100)) : 0;
+          const typeBadge =
+            item.type === 'main'
+              ? 'bg-red-100 text-red-900'
+              : item.type === 'appetizer'
+              ? 'bg-amber-100 text-amber-950'
+              : 'bg-amber-200/70 text-red-950';
+
+          const barColor =
+            item.type === 'main'
+              ? 'bg-red-700'
+              : item.type === 'appetizer'
+              ? 'bg-amber-600'
+              : 'bg-amber-500';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-amber-50/50 transition';
+          tr.innerHTML = `
+            <td class="py-3 px-4 text-center font-bold text-stone-500">${idx + 1}</td>
+            <td class="py-3 px-4 font-semibold text-red-950">${escapeHtml(item.name)}</td>
+            <td class="py-3 px-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${typeBadge}">
+                ${escapeHtml(item.category)}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-full rounded-full ${barColor}" style="width: ${pct}%"></div>
+                </div>
+                <span class="text-xs text-stone-500 w-9 text-right">${pct}%</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right font-extrabold text-red-950">${item.score}</td>
+          `;
+          dom.allScoresTbody.appendChild(tr);
+        });
+      }
+
+      function renderVotersHistory() {
+        dom.votersHistoryContainer.innerHTML = '';
+
+        if (votes.length === 0) {
+          dom.votersHistoryContainer.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-xl bg-amber-50/40 border border-dashed border-amber-300 text-sm text-stone-600">
+              ยังไม่มีผู้โหวตในระบบ — ลองกรอกชื่อและติ๊กเลือกเมนูด้านบนเพื่อเริ่มโหวตคนแรกได้เลยครับ
+            </div>
+          `;
+          return;
+        }
+
+        const reversed = [...votes].reverse();
+        reversed.forEach((entry, idx) => {
+          const voterNumber = votes.length - idx;
+          const mainNames = (entry.mainIds || []).map((id) => MENU_BY_ID.get(id)?.name).filter(Boolean);
+          const appNames = (entry.appetizerIds || []).map((id) => MENU_BY_ID.get(id)?.name).filter(Boolean);
+          const desNames = (entry.dessertIds || []).map((id) => MENU_BY_ID.get(id)?.name).filter(Boolean);
+          const timeStr = formatThaiTime(entry.timestamp);
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl border border-amber-200/80 bg-amber-50/25 space-y-2';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-red-900 text-amber-100 text-xs font-bold">#${voterNumber}</span>
+                <span class="font-bold text-sm sm:text-base text-red-950">${escapeHtml(entry.voterName || 'ไม่ระบุชื่อ')}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-stone-400">${escapeHtml(timeStr)}</span>
+                <button
+                  type="button"
+                  data-delete-vote-id="${escapeHtml(entry.id)}"
+                  class="delete-voter-btn px-2.5 py-1 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-700 text-xs font-semibold transition cursor-pointer"
+                >
+                  ลบรายชื่อ
+                </button>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-stone-700 space-y-1 pl-1">
+              <div><strong class="text-red-800">เมนูคาวหลัก (${mainNames.length}):</strong> ${
+                mainNames.length ? escapeHtml(mainNames.join(', ')) : '<span class="text-stone-400">-</span>'
+              }</div>
+              <div><strong class="text-amber-900">ออเดิร์ฟ (${appNames.length}):</strong> ${
+                appNames.length ? escapeHtml(appNames.join(', ')) : '<span class="text-stone-400">-</span>'
+              }</div>
+              <div><strong class="text-amber-800">ของหวาน (${desNames.length}):</strong> ${
+                desNames.length ? escapeHtml(desNames.join(', ')) : '<span class="text-stone-400">-</span>'
+              }</div>
+            </div>
+          `;
+          dom.votersHistoryContainer.appendChild(card);
+        });
+
+        dom.votersHistoryContainer.querySelectorAll('.delete-voter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.deleteVoteId;
+            const found = votes.find((v) => v.id === targetId);
+            if (!found) return;
+            pendingDeleteVoteId = targetId;
+            dom.deleteVoterDesc.textContent = `คุณต้องการลบประวัติการโหวตของ "${found.voterName || 'ผู้โหวต'}" และหักคะแนนของรายการนี้ใช่หรือไม่?`;
+            dom.deleteVoterModal.classList.remove('hidden');
+            dom.deleteVoterModal.classList.add('flex');
+          });
+        });
+      }
+
+      // ==========================================
+      // 8. COPY SUMMARY & RESET / DELETE MODALS
+      // ==========================================
+      function buildSummaryText() {
+        const { totalVoters, top6Main, top1Appetizer, top1Dessert } = computeScores();
+        const lines = [];
+        lines.push('🧧 สรุปผลโหวตเมนูหุ้นส่วนโต๊ะจีน (ตัดเมนูปลาออกแล้ว)');
+        lines.push(`จำนวนผู้โหวตทั้งหมด: ${totalVoters} คน`);
+        lines.push('');
+        lines.push('🔥 6 เมนูคาวหลักที่ได้คะแนนสูงสุด:');
+        top6Main.forEach((item, i) => {
+          lines.push(`${i + 1}. ${item.name} (${item.category}) — ${item.score} คะแนน`);
+        });
+        lines.push('');
+        lines.push(
+          `🥗 ออเดิร์ฟที่ได้คะแนนสูงสุด (1 อันดับแรก): ${
+            top1Appetizer ? `${top1Appetizer.name} — ${top1Appetizer.score} คะแนน` : '-'
+          }`
+        );
+        lines.push(
+          `🍨 ของหวานที่ได้คะแนนสูงสุด (1 อันดับแรก): ${
+            top1Dessert ? `${top1Dessert.name} — ${top1Dessert.score} คะแนน` : '-'
+          }`
+        );
+        return lines.join('\n');
+      }
+
+      function handleCopySummary() {
+        const text = buildSummaryText();
+        let copied = false;
+
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+
+        if (copied) {
+          showCopyBanner('คัดลอกข้อความสรุปผลโหวตลงคลิปบอร์ดเรียบร้อยแล้ว สามารถนำไปวางใน LINE ได้ทันทีครับ!');
+        } else {
+          showCopyBanner('ไม่สามารถคัดลอกอัตโนมัติได้ในเบราว์เซอร์นี้ กรุณาเลือกข้อความสรุปผลด้านบนเพื่อคัดลอกด้วยตนเองครับ');
+        }
+      }
+
+      function showCopyBanner(msg) {
+        dom.copyFeedback.textContent = msg;
+        dom.copyFeedback.classList.remove('hidden');
+        setTimeout(() => {
+          dom.copyFeedback.classList.add('hidden');
+        }, 4000);
+      }
+
+      function openResetModal() {
+        dom.resetModal.classList.remove('hidden');
+        dom.resetModal.classList.add('flex');
+      }
+
+      function closeResetModal() {
+        dom.resetModal.classList.add('hidden');
+        dom.resetModal.classList.remove('flex');
+      }
+
+      async function confirmResetVotes() {
+        try {
+          await clearAllVoteRecords();
+        } catch (err) {
+          closeResetModal();
+          reportStorageError(err);
+          return;
+        }
+        closeResetModal();
+        renderSummary();
+        showFormFeedback('รีเซ็ตคะแนนทั้งหมดเรียบร้อยแล้ว สามารถเริ่มโหวตใหม่ได้เลยครับ', 'success');
+      }
+
+      function closeDeleteVoterModal() {
+        pendingDeleteVoteId = null;
+        dom.deleteVoterModal.classList.add('hidden');
+        dom.deleteVoterModal.classList.remove('flex');
+      }
+
+      async function confirmDeleteSingleVoter() {
+        if (!pendingDeleteVoteId) return;
+        const targetId = pendingDeleteVoteId;
+        const target = votes.find((v) => v.id === targetId);
+        const removedName = target ? target.voterName : 'ผู้โหวต';
+        try {
+          await deleteVoteRecord(targetId);
+        } catch (err) {
+          closeDeleteVoterModal();
+          reportStorageError(err);
+          return;
+        }
+        closeDeleteVoterModal();
+        renderSummary();
+        showFormFeedback(`ลบประวัติการโหวตของ "${removedName}" และอัปเดตคะแนนเรียบร้อยแล้วครับ`, 'success');
+      }
+
+      // ==========================================
+      // 9. UTILITIES & EVENT BINDING
+      // ==========================================
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatThaiTime(isoString) {
+        if (!isoString) return '';
+        const date = new Date(isoString);
+        if (Number.isNaN(date.getTime())) return '';
+        try {
+          return date.toLocaleString('th-TH', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+          });
+        } catch (_) {
+          return date.toLocaleString();
+        }
+      }
+
+      function bindEvents() {
+        dom.voteForm.addEventListener('submit', handleFormSubmit);
+
+        dom.clearSelectionBtn.addEventListener('click', () => {
+          clearAllSelections();
+          showFormFeedback('ล้างรายการที่ติ๊กเลือกไว้เรียบร้อยแล้วครับ', 'success');
+        });
+
+        dom.fillAutoVoterBtn.addEventListener('click', () => {
+          dom.voterNameInput.value = `ผู้โหวตคนที่ ${votes.length + 1}`;
+          dom.voterNameInput.focus();
+        });
+
+        dom.copySummaryBtn.addEventListener('click', handleCopySummary);
+        dom.openResetModalBtn.addEventListener('click', openResetModal);
+        dom.cancelResetBtn.addEventListener('click', closeResetModal);
+        dom.confirmResetBtn.addEventListener('click', confirmResetVotes);
+
+        dom.cancelDeleteVoterBtn.addEventListener('click', closeDeleteVoterModal);
+        dom.confirmDeleteVoterBtn.addEventListener('click', confirmDeleteSingleVoter);
+
+        dom.resetModal.addEventListener('click', (e) => {
+          if (e.target === dom.resetModal) {
+            closeResetModal();
+          }
+        });
+
+        dom.deleteVoterModal.addEventListener('click', (e) => {
+          if (e.target === dom.deleteVoterModal) {
+            closeDeleteVoterModal();
+          }
+        });
+
+        document.querySelectorAll('.table-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTableFilter = btn.dataset.filter || 'all';
+            document.querySelectorAll('.table-filter-btn').forEach((b) => {
+              b.className = 'table-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition';
+            });
+            btn.className = 'table-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-red-950 shadow-sm transition';
+            const { rankedAll } = computeScores();
+            renderAllScoresTable(rankedAll, votes.length);
+          });
+        });
+      }
+
+      function init() {
+        renderMenuOptions();
+        bindEvents();
+        updateSelectionUI();
+        subscribeVotes(renderSummary);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
